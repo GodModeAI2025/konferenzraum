@@ -1,0 +1,159 @@
+<section class="stack loose" id="startPage" aria-label="Besprechungen">
+  <div class="front">
+    <article class="welcome">
+      <div class="kicker" id="todayText">Heute</div>
+      <h1>Ein Raum für<br>euer Team.</h1>
+      <p>Bis zu acht Personen. Direkt im Browser, mit Chat, Bildschirmfreigabe und optionaler Bildübersetzung.</p>
+      <div class="row"><button id="now" class="primary"><span data-icon="cam"></span> Sofort starten</button><button id="plan"><span data-icon="calendar"></span> Termin planen</button></div>
+    </article>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 450 294" role="presentation">
+        <defs>
+          <clipPath id="pa"><rect width="190" height="149" rx="28"/></clipPath>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.75" fill="#d0fcdf"/></pattern>
+          <linearGradient id="warm" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe2aa"/><stop offset="1" stop-color="#ffc0a0"/></linearGradient>
+          <linearGradient id="cold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c1dfef"/><stop offset="1" stop-color="#839ece"/></linearGradient>
+        </defs>
+        <circle cx="229" cy="150" r="130" stroke="#9cd2c7" stroke-width="1" fill="none" opacity=".53"/>
+        <circle cx="229" cy="150" r="106" fill="#61b2ac" opacity=".25"/>
+        <path d="M17 81h85v85H17zM348 113h85v110h-85Z" fill="url(#dots)" opacity=".7"/>
+        <g transform="translate(30,40) rotate(-5 95 74)">
+          <g clip-path="url(#pa)">
+            <rect width="190" height="149" fill="url(#warm)"/>
+            <circle cx="91" cy="72" r="49" fill="#412c3e"/>
+            <circle cx="118" cy="32" r="22" fill="#412c3e"/>
+            <path d="M27 150q9-53 68-51 49 1 61 51" fill="#fa7257"/>
+            <path d="M75 85v24q20 23 32-1V87" fill="#9b4936"/>
+            <path d="M63 53q12 4 41-15l17 15c3 15-2 47-22 47-27 0-32-14-36-25q-14 1-13-11 0-9 13-6" fill="#c56c47"/>
+            <g stroke="#402a35" stroke-width="3.3" stroke-linecap="round"><path d="M85 62v3m25-3v3"/><path d="M88 82q8 6 16-1" fill="none"/></g>
+            <circle cx="57" cy="76" r="5.5" fill="#ffe767"/>
+            <path d="M4 35l23-21m-5 29 10-10m126 71 20-18" fill="none" stroke="#fff4e5" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <rect width="190" height="149" rx="28" fill="none" stroke="#fff" stroke-width="5"/>
+        </g>
+        <g transform="translate(224,103) rotate(4 95 74)">
+          <g clip-path="url(#pa)">
+            <rect width="190" height="149" fill="url(#cold)"/>
+            <circle cx="166" cy="99" r="47" fill="#afcdec"/>
+            <path d="M23 148q10-53 72-50 47 0 62 52" fill="#135851"/>
+            <path d="M91 82v28l11 15 13-15-2-29" fill="#cd744e"/>
+            <path d="M131 42q5 29-8 38l-23-17-31-12q-23-1-18-29 11 8 20 2Q114-4 124 30q13-1 7 12Z" fill="#342e45"/>
+            <path d="M67 45q19 1 42-9l7 27q14-8 15 5 0 10-12 10l-9 18H83Q55 92 67 45" fill="#f3a978"/>
+            <path d="M67 68q17 13 32 7 13-2 16-18l4 15-1 17q-3 20-33 17-25-3-18-38Z" fill="#342e45"/>
+            <path d="M75 61v3m24-3v3" stroke="#402a35" stroke-width="3.3" stroke-linecap="round"/>
+            <path d="M81 86q7 4 14-1" stroke="#fcceac" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+            <path d="M34 134v-12m7 18v-24m7 21v-18m7 13v-9" stroke="#f8ffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <rect width="190" height="149" rx="28" fill="none" stroke="#fff" stroke-width="5"/>
+        </g>
+        <g transform="translate(285 25)" class="sound-wave"><rect width="87" height="53" rx="23" fill="#bfffdc"/><path d="M18 28h1m11-7v12m12-21v28m12-21v14m12-8v2" stroke="#085351" stroke-width="6" stroke-linecap="round"/>
+          <path d="m20 46 1 18 26-18" fill="#bfffdc"/>
+        </g>
+        <g transform="translate(86 208)"><rect width="97" height="46" rx="20" fill="#fff"/><path d="M36 17q-7-11-14-4-7 9 14 22 21-13 14-22-7-7-14 4" fill="#e05255"/><path d="M63 18h19M63 26h12" stroke="#195764" stroke-linecap="round" stroke-width="4"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="home-grid">
+    <aside class="stack loose">
+      <form class="panel stack" id="joinForm">
+        <h2>Beitreten</h2>
+        <label>Einladungslink oder Raumcode<input id="joinText" type="text" spellcheck="false" autocomplete="off" placeholder="KR-…" required></label>
+        <p class="error" id="joinIssue" role="alert"></p>
+        <button class="primary" type="submit">Zum Vorraum <span data-icon="forward"></span></button>
+      </form>
+      <details class="panel translate-learn">
+        <summary><span class="row"><span data-icon="language"></span> Bildübersetzung</span></summary>
+        <p class="note">Gibt jemand einen Bildschirm für die Übersetzung frei, kannst du mit deinem eigenen OpenAI-Schlüssel eine persönliche Ansicht erzeugen. Das Original läuft weiter. Die Bildbearbeitung kostet pro Anfrage und braucht Zeit.</p>
+      </details>
+    </aside>
+    <section class="panel stack" id="calendar">
+      <div class="line"><h2>Meine Räume</h2><button class="quiet text-btn" id="newPlan"><span data-icon="plus"></span> Hinzufügen</button></div>
+      <div class="tabs" aria-label="Räume anzeigen">
+        <button data-list="next" aria-pressed="true">Geplant</button>
+        <button data-list="past" aria-pressed="false">Verlauf</button>
+        <button data-list="local" aria-pressed="false">Mitschnitte</button>
+      </div>
+      <div id="schedule"></div>
+      <div class="line small dim"><span>Auf diesem Gerät gespeichert</span><button class="text-btn" id="savePlan">Kalender herunterladen</button></div>
+    </section>
+  </div>
+</section>
+<section id="lobby" class="stack loose" hidden>
+  <div class="line"><button class="quiet" id="home"><span data-icon="back"></span> Übersicht</button><span class="tag" id="entryKind"></span></div>
+  <h1 tabindex="-1" id="entryTitle">Vorraum</h1>
+  <div class="lobby-main">
+    <div class="stack">
+      <div class="preview">
+        <video playsinline muted autoplay id="preview"></video>
+        <div class="initials" id="camOff"></div>
+        <div class="preview-actions row">
+          <button type="button" id="previewMic" class="pill"></button>
+          <button type="button" id="previewVid" class="pill"></button>
+        </div>
+      </div>
+      <div class="line"><span class="note">Nur deine Vorschau</span><meter id="level" max="1" value="0" aria-label="Mikrofonpegel"></meter></div>
+      <div id="preDevices"></div>
+    </div>
+    <form class="stack panel" id="enterForm">
+      <h2 id="roomTitle"></h2>
+      <p class="note" id="roomNote"></p>
+      <label>Dein Anzeigename<input type="text" id="nick" autocomplete="nickname" required maxlength="48" placeholder="Wie sollen dich andere nennen?"></label>
+      <label id="callTitleRow">Titel<input id="callTitle" type="text" maxlength="95"></label>
+      <label class="check" id="waitingRow"><input type="checkbox" id="admission" checked> Alle Anfragen einzeln zulassen</label>
+      <div id="entryRoute"></div>
+      <p class="notice" id="entryDisclosure"></p>
+      <p class="error" id="entryError" role="alert"></p>
+      <button type="submit" class="primary" id="go"></button>
+      <p class="note">Du kannst mit ausgeschalteten Geräten beitreten. Nach der Freigabe werden aktivierte Geräte für alle im Raum hörbar und sichtbar.</p>
+    </form>
+  </div>
+</section>
+<section id="callRoom" hidden class="stack">
+  <div class="stack" id="callView" tabindex="0" role="region" aria-label="Konferenz und geteilte Inhalte">
+  <div class="line" id="call-head">
+    <div class="row"><h1 id="liveTitle" tabindex="-1"></h1><span class="tag" id="elapsed" role="timer">00:00</span><span class="tag bad" id="recordBadge" hidden>Aufnahme</span></div>
+    <div class="row"><button class="quiet" id="adjustGrid">Ansicht</button><button class="quiet" id="full"><span data-icon="expand"></span> Vollbild</button><button class="soft" id="invite" hidden><span data-icon="team"></span> Einladen</button></div>
+  </div>
+  <div class="line" id="linkInfo"><span id="netIndicator" role="status"></span><button id="soundUnlock" hidden>Ton aktivieren</button><button id="again" hidden>Neu verbinden</button></div>
+  <div class="notice" role="status" id="asks" hidden></div>
+  <div class="notice" id="recordAsk" role="status" hidden></div>
+  <div class="meet">
+    <div class="stack share-meet">
+      <div id="presentation" hidden>
+        <div class="share-top line">
+          <strong id="presenter"></strong>
+          <div class="row"><button class="soft" id="translate"><span data-icon="language"></span> Übersetzen</button><button id="showOriginal">Nur Original</button><button id="expandStage" class="quiet" hidden>Bild vergrößern</button><button id="endShare" class="danger">Freigabe beenden</button></div>
+        </div>
+        <div id="stageViews"><button id="shrinkStage" hidden>Zurück zum Raum</button>
+          <div id="rawShare"><video id="screen" autoplay muted playsinline></video><canvas id="screenStill" hidden></canvas><span class="stage-label">Live · Original</span></div>
+          <div id="editedShare" hidden><img alt="Übersetzte Momentaufnahme des geteilten Bildschirms" id="edited"><div id="translationStamp" class="stage-label"></div></div>
+        </div>
+        <div id="translationBox" class="line" hidden><div class="fill"><p id="translationStatus" role="status"></p><small class="dim">KI-Bild · Text und Zahlen am Original prüfen.</small></div><div class="row"><button id="updateShot">Aktualisieren</button><button id="stopShots">Übersetzung aus</button></div></div>
+      </div>
+      <div id="tiles" role="group" aria-label="Videobilder"></div>
+      <div id="fxLive" aria-live="polite" class="sr"></div>
+    </div>
+    <section id="rail" class="stack tight" hidden>
+      <div class="line"><h2 id="railTitle"></h2><button id="hideRail" class="x" aria-label="Seitenleiste schließen"><span data-icon="close"></span></button></div>
+      <div class="stack tight" id="people" hidden></div>
+      <div class="stack tight" id="chatPane" hidden>
+        <div id="chatLog" role="log" aria-label="Besprechungschat"></div>
+        <form id="chatForm" class="stack tight">
+          <label>Nachricht<textarea id="msg" rows="2" maxlength="1800" placeholder="An alle im Raum"></textarea></label>
+          <div class="row"><label class="button" id="filePick">Datei<input type="file" id="chatFile"></label><button class="primary fill">Senden</button></div>
+          <p class="note">Enter sendet. Bis 2 MB je Datei.</p>
+        </form>
+        <button id="chatSave" class="text-btn">Chat als Text sichern</button>
+      </div>
+      <div id="votePane" class="stack" hidden></div>
+      <div id="notesPane" class="stack" hidden>
+        <label>Deine privaten Notizen<textarea id="personalNotes" rows="12"></textarea></label>
+        <p class="note">Nur auf diesem Gerät. Sie bleiben beim erneuten Öffnen des Raums verfügbar.</p>
+        <button id="notesSave">Notizen als Text sichern</button>
+      </div>
+    </section>
+  </div>
+  </div>
+  <div class="toolbar" id="callControls" role="group" aria-label="Steuerung"></div>
+  <div id="playback" hidden></div>
+</section>

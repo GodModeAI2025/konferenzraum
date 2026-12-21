@@ -1,0 +1,106 @@
+"use strict"
+const {browser,page,assert,test,layout,download,opt,save}=require("./labor.cjs")
+const {usingFake,colors,wait,picture,track,screenColor,audio,level,host,guest,more,share,end,freq}=require("./medien.cjs")
+test(async()=>{
+ const b=await browser(),other=opt("mixed")?await browser(opt("webkit")?"chromium":"webkit"):b
+ const h=await host(b),p=h.p
+ if(!opt("short")){
+   const bad=await guest(h,other,3,{},false,"no",320);await bad.context().close()
+   await p.click("#btn-people");await p.check("#lockRoom")
+   const closed=await guest(h,other,3,{},false,"locked",320)
+   await wait(closed,"#toast","gesperrt");await closed.context().close()
+   await p.uncheck("#lockRoom");await p.click("#hideRail")
+ }
+ const a=await guest(h,other,1),t=await guest(h,other,2)
+ const all=[p,a,t],tests=[]
+ for(const [i,w]of all.entries()){
+   await wait(w,"#netIndicator","3 Personen")
+   for(let j=0;j<3;j++){
+     console.log("Bild",i,j);await track(w,i,j)
+   }
+   tests.push(await audio(w,i,3))
+ }
+ save("ton.json",tests)
+ await layout(p,"konferenz");await layout(a,"mobil")
+ await share(a,false)
+ for(const [i,w]of all.entries()){
+   await picture(w,opt("relay")&&i!==1?"#screenStill":"#screen",screenColor)
+   assert.ok(!await w.isVisible("#translate")&&!await w.isVisible("#editedShare"))
+ }
+ await layout(p,"bildschirm");await layout(a,"bildschirm-klein")
+ await p.click("#endShare");await t.waitForSelector("#presentation",{state:"hidden"})
+ await a.waitForFunction(()=>!sourcesLive().includes("screen"))
+ if(opt("short")){await end(p);await a.waitForSelector("#startPage");await t.waitForSelector("#startPage");return}
+ await a.click("#btn-hand");await t.waitForSelector(".tile[data-tone='1'] .hand")
+ await p.click("#btn-people")
+ const target=p.locator("#people article").filter({hasText:"Platz 1"})
+ const moderate=key=>target.locator('[data-person="'+key+'"]').click()
+ await layout(p,"personen");await moderate("lower");await t.waitForSelector(".tile[data-tone='1'] .hand",{state:"hidden"})
+ await moderate("spot");await t.waitForSelector(".tile[data-tone='1'].focus")
+ await moderate("spot");await t.waitForSelector(".tile[data-tone='1'].focus",{state:"hidden"})
+ await moderate("hold");await a.waitForSelector("#btn-mic:disabled");await a.waitForFunction(()=>!sourcesLive().includes("audio"))
+ await moderate("hold");await a.click("#btn-mic:enabled");await a.waitForFunction(()=>sourcesLive().includes("audio"))
+ await moderate("mute");await a.waitForFunction(()=>!sourcesLive().includes("audio"))
+ await a.click("#btn-mic");await a.waitForFunction(()=>sourcesLive().includes("audio"))
+ await p.click("#muteAll")
+ for(const w of [a,t]){
+   await w.waitForFunction(()=>!sourcesLive().includes("audio"))
+   await w.click("#btn-mic");await w.waitForFunction(()=>sourcesLive().includes("audio"))
+ }
+ await audio(p,0,3)
+ await a.click("#btn-chat");await p.uncheck("#chatOpen")
+ await a.waitForSelector("#chatForm",{state:"hidden"})
+ await p.check("#chatOpen")
+ await p.click("#hideRail")
+ await a.fill("#msg","<b>Hallo</b> 91");await a.press("#msg","Enter")
+ await p.click("#btn-chat");await wait(p,"#chatLog","<b>Hallo</b> 91");assert.equal(await p.locator("#chatLog b").count(),0)
+ await p.fill("#msg","An alle");await p.click("#chatForm button")
+ await t.click("#btn-chat");await wait(t,"#chatLog","An alle")
+ const raw=Buffer.from("Überprüfung 91\n".repeat(1804))
+ const file=bytes=>a.setInputFiles("#chatFile",{name:"Probe.txt",mimeType:"text/plain",buffer:bytes})
+ await file(Buffer.alloc(2000001));await wait(a,"#toast","2 MB")
+ await file(raw);await a.click("#modalNo")
+ await file(raw);await a.click("#modalYes")
+ for(const w of all){
+   await w.waitForSelector("#chatLog a",{timeout:19000})
+   assert.equal(await w.locator("#chatLog a").count(),1)
+   assert.ok((await download(w,"#chatLog a")).bytes.equals(raw))
+   const text=(await download(w,"#chatSave")).text()
+   assert.match(text,/Probe.txt/);assert.match(text,/An alle/)
+ }
+ await layout(a,"chat")
+ for(const w of all)await w.click("#hideRail")
+ await a.click("#btn-feedback");await a.click('[data-emo="3"]');await wait(t,"#fxLive","😊")
+ await more(a,"personal");await a.fill("#personalNotes","Privat 137")
+ assert.equal((await download(a,"#notesSave")).text(),"Privat 137")
+ assert.doesNotMatch(await p.innerText("body"),/Privat 137/);await a.click("#hideRail")
+ await more(p,"survey");await p.click("#makePoll")
+ await p.fill("#pollName","Beschluss?");await p.fill("#pollOptions","Ja\nJa")
+ await p.click("#newPoll .primary");await wait(p,".modal-toast","verschiedene")
+ await p.fill("#pollOptions","Ja\nNein\nEnthaltung");await p.click("#newPoll .primary")
+ await more(a,"survey");await more(t,"survey")
+ for(const [i,w]of all.entries())await w.click('[data-vote="'+i+'"]')
+ await wait(p,"#votePane","3 Stimmen");await a.click('[data-vote="0"]')
+ await a.waitForSelector('[data-vote="0"][aria-pressed=true]')
+ await p.click("#stopPoll");await wait(t,"#votePane","Beendet")
+ assert.deepEqual(await a.locator("#votePane progress").evaluateAll(els=>els.map(e=>e.value)),[2,0,1])
+ await layout(p,"abstimmung");await layout(a,"abstimmung-klein")
+ for(const w of all)await w.click("#hideRail")
+ for(const id of ["start","tick","pause","applause","release"]){
+   await more(p,"soundDeck");await p.click('[data-tone="'+id+'"]')
+ }
+ await t.click(".tile[data-tone='1'] .pin");await t.waitForSelector(".tile[data-tone='1'].focus")
+ await t.click(".tile[data-tone='1'] .pin")
+ await t.click("#adjustGrid");await t.selectOption("#orderMode","speaker");await t.click("#applyView")
+ await more(t,"layoutPick");await t.selectOption("#orderMode","grid");await t.click("#applyView")
+ await more(a,"prefs");await a.click("#camera");await a.waitForFunction(()=>!sourcesLive().includes("video"))
+ await t.waitForSelector(".tile[data-tone='1'] .initials")
+ await a.click("#camera");await a.keyboard.press("Escape");await track(t,2,1)
+ await p.click("#btn-people");await moderate("remove");await p.click("#modalYes")
+ await a.waitForSelector("#startPage");assert.deepEqual(await a.evaluate(()=>sourcesLive()),[])
+ await wait(t,"#netIndicator","2 Personen")
+ await end(t);await wait(p,"#netIndicator","Bereit")
+ await end(p);await p.waitForSelector("[data-plan=open]")
+ await p.click("[data-plan=open]")
+ assert.equal(await p.inputValue("#callTitle"),"Test-Runde")
+})
