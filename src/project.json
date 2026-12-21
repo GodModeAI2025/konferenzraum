@@ -1,0 +1,20 @@
+{
+  "title": "Konferenzraum",
+  "slug": "konferenzraum",
+  "prefix": "KR",
+  "description": "Videokonferenzen im Browser planen, mit einem Link einladen und Bildschirme in der eigenen Sprache lesen.",
+  "headline": "Video, Team und Bildschirm",
+  "color": "#103849",
+  "extra": "https://api.openai.com blob: data:",
+  "modules": [
+    "wire",
+    "common",
+    "plans",
+    "call",
+    "devices",
+    "sharestage",
+    "minutes",
+    "translate",
+    "app"
+  ]
+}
